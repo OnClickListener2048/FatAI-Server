@@ -15,11 +15,13 @@ FatAI 的 FastAPI 后端，提供工具调用、流式 AI 对话、用户认证�
 
 需要 Python 3.12+。推荐使用 [uv](https://docs.astral.sh/uv/)（仓库已提交 `uv.lock`）：
 
-```powershell
+```bash
 uv sync
-Copy-Item .env.example .env
+cp .env.example .env   # Windows PowerShell: Copy-Item .env.example .env
 uv run python main.py
 ```
+
+Windows 用户也可以在 Git Bash 或 WSL 中执行同样的命令。
 
 也可使用 pip 安装依赖后执行 `python main.py`。服务默认监听 `http://127.0.0.1:8080`，OpenAPI 文档位于 `http://127.0.0.1:8080/docs`，健康检查为 `GET /health`。
 
@@ -69,11 +71,13 @@ uv run python main.py
 
 除认证和健康检查外，领域接口都需要 `Authorization: Bearer <token>`。先创建账号：
 
-```powershell
-curl.exe -X POST http://127.0.0.1:8080/v1/auth/register `
-  -H "Content-Type: application/json" `
+```bash
+curl -X POST http://127.0.0.1:8080/v1/auth/register \
+  -H "Content-Type: application/json" \
   -d '{"email":"me@example.com","password":"password123","display_name":"Me"}'
 ```
+
+Windows PowerShell 下可改用 `curl.exe`，并把行尾的 `\` 换成反引号 `` ` ``。
 
 | 分组           | 接口                                                                                                                                   |
 |----------------|----------------------------------------------------------------------------------------------------------------------------------------|
